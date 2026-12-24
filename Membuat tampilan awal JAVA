@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+
+<title>JAVA | Just A Virtual Assistant</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050b18;
+    color: #e8f7ff;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #163b5c;
+}
+
+.logo {
+    color: #50dfff;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.status {
+    color: #4dffb5;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px 18px;
+}
+
+.greeting {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.greeting h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.greeting p {
+    color: #8daabd;
+    font-size: 13px;
+}
+
+.hologram {
+    width: 230px;
+    height: 230px;
+    border: 2px solid #35d9ff;
+    border-radius: 50%;
+    margin: 45px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow:
+        0 0 20px #00bfff,
+        inset 0 0 25px #008cff;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+.hologram::before,
+.hologram::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #168ecb;
+    border-radius: 50%;
+}
+
+.hologram::before {
+    width: 190px;
+    height: 190px;
+}
+
+.hologram::after {
+    width: 260px;
+    height: 260px;
+    border-style: dashed;
+    animation: rotate 15s linear infinite;
+}
+
+.core {
+    text-align: center;
+    color: #62eaff;
+    text-shadow: 0 0 15px #00cfff;
+}
+
+.core strong {
+    font-size: 43px;
+    letter-spacing: 5px;
+}
+
+.core p {
+    font-size: 11px;
+    margin-top: 8px;
+    letter-spacing: 3px;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow:
+        0 0 40px #00bfff,
+        inset 0 0 40px #008cff;
+    }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.message {
+    text-align: center;
+    color: #a6c9dc;
+    font-size: 14px;
+    min-height: 25px;
+    margin-bottom: 25px;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+button {
+    background: #09243c;
+    border: 1px solid #20bfff;
+    color: #72eaff;
+    padding: 13px 22px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:active {
+    background: #145078;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.card {
+    background: #0a1729;
+    border: 1px solid #163c5c;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.card h3 {
+    color: #50dfff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #9cb8cb;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #526c80;
+    font-size: 11px;
+}
+
+@media (max-width: 450px) {
+    .hologram {
+        width: 190px;
+        height: 190px;
+    }
+
+    .hologram::before {
+        width: 155px;
+        height: 155px;
+    }
+
+    .hologram::after {
+        width: 220px;
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JAVA</div>
+    <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+    <section class="greeting">
+        <h2>Selamat datang, Tuan.</h2>
+        <p>Just A Virtual Assistant</p>
+    </section>
+
+    <div class="hologram">
+        <div class="core">
+            <strong>JAVA</strong>
+            <p>AT YOUR SERVICE</p>
+        </div>
+    </div>
+
+    <div class="message" id="message">
+        Sistem siap menerima perintah Tuan.
+    </div>
+
+    <div class="controls">
+        <button onclick="greet()">Mulai Interaksi</button>
+        <button onclick="speak()">Tes Suara</button>
+    </div>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>◈ KEUANGAN</h3>
+            <p>Pengelolaan keuangan pribadi.</p>
+        </div>
+
+        <div class="card">
+            <h3>◷ JADWAL</h3>
+            <p>Aktivitas dan pengingat Tuan.</p>
+        </div>
+
+        <div class="card">
+            <h3>⌁ ASISTEN AI</h3>
+            <p>Pusat komunikasi JAVA.</p>
+        </div>
+
+        <div class="card">
+            <h3>◇ SISTEM</h3>
+            <p>Versi awal JAVA 0.1</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    JAVA PERSONAL ASSISTANT · VERSION 0.1
+</footer>
+
+<script>
+function greet() {
+    document.getElementById("message").innerText =
+    "Selamat datang kembali, Tuan. JAVA siap membantu.";
+
+    if ("speechSynthesis" in window) {
+        const voice = new SpeechSynthesisUtterance(
+            "Selamat datang kembali, Tuan. JAVA siap membantu."
+        );
+
+        voice.lang = "id-ID";
+        voice.rate = 0.9;
+        voice.pitch = 0.85;
+
+        speechSynthesis.speak(voice);
+    }
+}
+
+function speak() {
+    document.getElementById("message").innerText =
+    "Melakukan pengujian sistem suara, Tuan.";
+
+    if ("speechSynthesis" in window) {
+        const voice = new SpeechSynthesisUtterance(
+            "Pengujian suara berhasil. Ada yang bisa saya bantu, Tuan?"
+        );
+
+        voice.lang = "id-ID";
+        voice.rate = 0.9;
+        voice.pitch = 0.85;
+
+        speechSynthesis.speak(voice);
+    } else {
+        alert("Browser belum mendukung fitur suara.");
+    }
+}
+</script>
+
+</body>
+</html>
