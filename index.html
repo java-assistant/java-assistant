@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b18">
-
-<title>JAVA | Just A Virtual Assistant</title>
+<title>JAVA | Personal AI Assistant</title>
 
 <style>
 * {
@@ -15,192 +14,256 @@
 }
 
 body {
-    background: #050b18;
+    background:
+        radial-gradient(ellipse at 50% 35%, #10294b 0%, #071326 40%, #030711 100%);
     color: #e8f7ff;
     font-family: Arial, sans-serif;
     min-height: 100vh;
+    overflow-x: hidden;
 }
 
 header {
-    padding: 22px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #163b5c;
+    padding: 22px 7%;
+    border-bottom: 1px solid #1b4563;
+    background: rgba(3, 12, 27, 0.7);
 }
 
 .logo {
-    color: #50dfff;
     font-size: 25px;
-    font-weight: bold;
     letter-spacing: 5px;
+    color: #65dfff;
+    text-shadow: 0 0 15px #00bfff;
 }
 
-.status {
-    color: #4dffb5;
-    font-size: 12px;
+.version {
+    font-size: 11px;
+    color: #d9b65c;
+    letter-spacing: 2px;
 }
 
 main {
-    max-width: 1000px;
+    width: 90%;
+    max-width: 1100px;
     margin: auto;
-    padding: 25px 18px;
 }
 
-.greeting {
+.hero {
     text-align: center;
-    margin-top: 25px;
+    padding: 35px 10px 15px;
 }
 
-.greeting h2 {
-    font-size: 22px;
-    margin-bottom: 10px;
+.hero h1 {
+    font-size: 27px;
+    letter-spacing: 5px;
+    color: #d8f7ff;
 }
 
-.greeting p {
-    color: #8daabd;
+.hero p {
+    margin-top: 10px;
+    color: #83a9c2;
     font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.hologram-area {
+    height: 330px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
 }
 
 .hologram {
     width: 230px;
     height: 230px;
-    border: 2px solid #35d9ff;
-    border-radius: 50%;
-    margin: 45px auto;
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    box-shadow:
-        0 0 20px #00bfff,
-        inset 0 0 25px #008cff;
-    animation: pulse 3s infinite ease-in-out;
 }
 
-.hologram::before,
-.hologram::after {
-    content: "";
+.ring {
     position: absolute;
-    border: 1px solid #168ecb;
+    border: 2px solid rgba(37, 203, 255, 0.65);
     border-radius: 50%;
+    box-shadow: 0 0 15px #00bfff, inset 0 0 12px #008cff;
 }
 
-.hologram::before {
-    width: 190px;
-    height: 190px;
+.ring.one {
+    width: 220px;
+    height: 220px;
+    border-left-color: transparent;
+    border-right-color: #e2bd62;
+    animation: rotate 9s linear infinite;
 }
 
-.hologram::after {
-    width: 260px;
-    height: 260px;
+.ring.two {
+    width: 185px;
+    height: 185px;
+    border-top-color: transparent;
+    border-bottom-color: #e2bd62;
+    animation: rotateBack 6s linear infinite;
+}
+
+.ring.three {
+    width: 145px;
+    height: 145px;
     border-style: dashed;
-    animation: rotate 15s linear infinite;
+    animation: rotate 12s linear infinite;
 }
 
 .core {
-    text-align: center;
-    color: #62eaff;
-    text-shadow: 0 0 15px #00cfff;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #5ceaff 15%, #008bff 45%, #05234d 75%);
+    box-shadow:
+        0 0 20px #00cfff,
+        0 0 50px #008cff,
+        0 0 85px rgba(0, 145, 255, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: pulse 2.5s ease-in-out infinite;
+    z-index: 2;
 }
 
-.core strong {
-    font-size: 43px;
-    letter-spacing: 5px;
-}
-
-.core p {
-    font-size: 11px;
-    margin-top: 8px;
+.core span {
+    font-size: 21px;
+    font-weight: bold;
     letter-spacing: 3px;
-}
-
-@keyframes pulse {
-    50% {
-        box-shadow:
-        0 0 40px #00bfff,
-        inset 0 0 40px #008cff;
-    }
+    color: white;
+    text-shadow: 0 0 12px white;
 }
 
 @keyframes rotate {
     to { transform: rotate(360deg); }
 }
 
-.message {
+@keyframes rotateBack {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(0.95); }
+    50% { transform: scale(1.08); }
+}
+
+.status {
     text-align: center;
-    color: #a6c9dc;
-    font-size: 14px;
-    min-height: 25px;
-    margin-bottom: 25px;
+    color: #e1bd65;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: -5px;
+}
+
+.welcome {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.welcome h2 {
+    font-size: 22px;
+    font-weight: normal;
+}
+
+.welcome p {
+    color: #87a9bf;
+    margin-top: 9px;
+    font-size: 13px;
 }
 
 .controls {
     display: flex;
     justify-content: center;
     gap: 12px;
+    flex-wrap: wrap;
+    margin: 25px 0 35px;
 }
 
 button {
-    background: #09243c;
-    border: 1px solid #20bfff;
-    color: #72eaff;
-    padding: 13px 22px;
-    border-radius: 25px;
-    font-size: 14px;
+    padding: 13px 23px;
+    border: 1px solid #19bdf0;
+    background: rgba(0, 135, 210, 0.12);
+    color: #b9efff;
+    border-radius: 5px;
     cursor: pointer;
+    letter-spacing: 1px;
+    transition: 0.3s;
 }
 
-button:active {
-    background: #145078;
+button:hover {
+    background: rgba(0, 170, 255, 0.3);
+    box-shadow: 0 0 18px #008cff;
+}
+
+.gold {
+    border-color: #d9b65c;
+    color: #e9cd83;
 }
 
 .dashboard {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-top: 45px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 35px;
 }
 
 .card {
-    background: #0a1729;
-    border: 1px solid #163c5c;
-    border-radius: 12px;
-    padding: 18px;
+    border: 1px solid #17496b;
+    background: rgba(8, 30, 53, 0.7);
+    padding: 20px 12px;
+    min-height: 115px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
 }
 
-.card h3 {
-    color: #50dfff;
-    font-size: 14px;
+.card:hover {
+    border-color: #e0bb63;
+    transform: translateY(-4px);
+}
+
+.card .icon {
+    font-size: 25px;
     margin-bottom: 12px;
 }
 
+.card h3 {
+    font-size: 13px;
+    color: #bdeeff;
+    font-weight: normal;
+}
+
 .card p {
-    color: #9cb8cb;
-    font-size: 12px;
+    font-size: 10px;
+    color: #789db6;
+    margin-top: 8px;
 }
 
 footer {
+    border-top: 1px solid #17354d;
+    padding: 20px;
     text-align: center;
-    padding: 30px 10px;
-    color: #526c80;
-    font-size: 11px;
+    color: #597b94;
+    font-size: 10px;
+    letter-spacing: 2px;
 }
 
-@media (max-width: 450px) {
-    .hologram {
-        width: 190px;
-        height: 190px;
+@media(max-width: 650px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .hologram::before {
-        width: 155px;
-        height: 155px;
+    .hero h1 {
+        font-size: 22px;
     }
 
-    .hologram::after {
-        width: 220px;
-        height: 220px;
+    .hologram-area {
+        height: 290px;
     }
 }
 </style>
@@ -209,53 +272,65 @@ footer {
 <body>
 
 <header>
-    <div class="logo">JAVA</div>
-    <div class="status">● SYSTEM ONLINE</div>
+    <div class="logo">J.A.V.A.</div>
+    <div class="version">SYSTEM 0.2</div>
 </header>
 
 <main>
 
-    <section class="greeting">
-        <h2>Selamat datang, Tuan.</h2>
-        <p>Just A Virtual Assistant</p>
+    <section class="hero">
+        <h1>JUST A VIRTUAL ASSISTANT</h1>
+        <p>PERSONAL INTELLIGENCE SYSTEM</p>
     </section>
 
-    <div class="hologram">
-        <div class="core">
-            <strong>JAVA</strong>
-            <p>AT YOUR SERVICE</p>
+    <section class="hologram-area">
+        <div class="hologram">
+            <div class="ring one"></div>
+            <div class="ring two"></div>
+            <div class="ring three"></div>
+
+            <div class="core">
+                <span>JAVA</span>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <div class="message" id="message">
-        Sistem siap menerima perintah Tuan.
-    </div>
+    <div class="status" id="status">● SYSTEM STANDBY</div>
 
-    <div class="controls">
-        <button onclick="greet()">Mulai Interaksi</button>
-        <button onclick="speak()">Tes Suara</button>
-    </div>
+    <section class="welcome">
+        <h2>Selamat datang, Tuan.</h2>
+        <p>Sistem JAVA siap menunggu perintah Anda.</p>
+    </section>
+
+    <section class="controls">
+        <button onclick="startJAVA()">MULAI INTERAKSI</button>
+        <button class="gold" onclick="testVoice()">TES SUARA</button>
+    </section>
 
     <section class="dashboard">
 
         <div class="card">
-            <h3>◈ KEUANGAN</h3>
-            <p>Pengelolaan keuangan pribadi.</p>
+            <div class="icon">◈</div>
+            <h3>KEUANGAN</h3>
+            <p>Financial Management</p>
         </div>
 
         <div class="card">
-            <h3>◷ JADWAL</h3>
-            <p>Aktivitas dan pengingat Tuan.</p>
+            <div class="icon">◷</div>
+            <h3>JADWAL</h3>
+            <p>Schedule Management</p>
         </div>
 
         <div class="card">
-            <h3>⌁ ASISTEN AI</h3>
-            <p>Pusat komunikasi JAVA.</p>
+            <div class="icon">◎</div>
+            <h3>ASISTEN AI</h3>
+            <p>Artificial Intelligence</p>
         </div>
 
         <div class="card">
-            <h3>◇ SISTEM</h3>
-            <p>Versi awal JAVA 0.1</p>
+            <div class="icon">◇</div>
+            <h3>SISTEM</h3>
+            <p>System Information</p>
         </div>
 
     </section>
@@ -263,44 +338,56 @@ footer {
 </main>
 
 <footer>
-    JAVA PERSONAL ASSISTANT · VERSION 0.1
+    J.A.V.A. PERSONAL ASSISTANT © 2026
 </footer>
 
 <script>
-function greet() {
-    document.getElementById("message").innerText =
-    "Selamat datang kembali, Tuan. JAVA siap membantu.";
+const statusText = document.getElementById("status");
 
-    if ("speechSynthesis" in window) {
-        const voice = new SpeechSynthesisUtterance(
-            "Selamat datang kembali, Tuan. JAVA siap membantu."
-        );
-
-        voice.lang = "id-ID";
-        voice.rate = 0.9;
-        voice.pitch = 0.85;
-
-        speechSynthesis.speak(voice);
-    }
+function changeStatus(text) {
+    statusText.textContent = "● " + text;
 }
 
-function speak() {
-    document.getElementById("message").innerText =
-    "Melakukan pengujian sistem suara, Tuan.";
+function testVoice() {
+    if (!("speechSynthesis" in window)) {
+        alert("Browser tidak mendukung fitur suara.");
+        return;
+    }
 
-    if ("speechSynthesis" in window) {
-        const voice = new SpeechSynthesisUtterance(
-            "Pengujian suara berhasil. Ada yang bisa saya bantu, Tuan?"
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(
+        "Halo Tuan. Saya JAVA. Sistem suara berhasil diaktifkan."
+    );
+
+    speech.lang = "id-ID";
+    speech.rate = 0.9;
+    speech.pitch = 0.85;
+
+    speech.onstart = () => changeStatus("SYSTEM SPEAKING");
+    speech.onend = () => changeStatus("SYSTEM STANDBY");
+
+    speechSynthesis.speak(speech);
+}
+
+function startJAVA() {
+    changeStatus("SYSTEM THINKING");
+
+    setTimeout(() => {
+        changeStatus("SYSTEM SPEAKING");
+
+        const speech = new SpeechSynthesisUtterance(
+            "Selamat datang kembali, Tuan. JAVA siap membantu Anda."
         );
 
-        voice.lang = "id-ID";
-        voice.rate = 0.9;
-        voice.pitch = 0.85;
+        speech.lang = "id-ID";
+        speech.rate = 0.9;
+        speech.pitch = 0.85;
 
-        speechSynthesis.speak(voice);
-    } else {
-        alert("Browser belum mendukung fitur suara.");
-    }
+        speech.onend = () => changeStatus("SYSTEM STANDBY");
+
+        speechSynthesis.speak(speech);
+    }, 1000);
 }
 </script>
 
