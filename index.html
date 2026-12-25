@@ -3,424 +3,412 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030914">
-<title>J.A.V.A. | Advanced AI System</title>
+<meta name="theme-color" content="#030b18">
+<title>J.A.V.A. | Universal Intelligence System</title>
 
 <style>
 :root {
- --blue:#29d9ff;
- --cyan:#8beeff;
- --gold:#d7b45c;
- --bg:#030914;
- --panel:rgba(7,27,46,.72);
- --line:rgba(41,217,255,.35);
- --muted:#7295aa;
+  --blue:#00c8ff;
+  --cyan:#65edff;
+  --gold:#d9b65c;
+  --bg:#030914;
+  --panel:rgba(5,25,45,.78);
+  --line:rgba(0,200,255,.28);
+  --text:#d9f5ff;
+  --muted:#7295a9;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 
 body{
- background:
- radial-gradient(ellipse at 50% 45%,#102d46 0%,#071526 35%,#020711 85%);
- color:#d9f7ff;
- font-family:Arial,sans-serif;
- min-height:100vh;
- overflow-x:hidden;
+  margin:0;
+  background:
+  radial-gradient(ellipse at center,#0a2945 0%,#030b18 55%,#01040b 100%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
 
 body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- opacity:.15;
- background-image:
- linear-gradient(rgba(41,217,255,.12) 1px,transparent 1px),
- linear-gradient(90deg,rgba(41,217,255,.12) 1px,transparent 1px);
- background-size:40px 40px;
- mask-image:linear-gradient(transparent,black,transparent);
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+  linear-gradient(rgba(0,200,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,200,255,.045) 1px,transparent 1px);
+  background-size:35px 35px;
+  mask-image:linear-gradient(to bottom,black,transparent);
 }
 
 .scanline{
- position:fixed;
- left:0;
- width:100%;
- height:2px;
- background:linear-gradient(90deg,transparent,var(--blue),transparent);
- opacity:.25;
- animation:scan 8s linear infinite;
- pointer-events:none;
- z-index:5;
+  position:fixed;
+  width:100%;
+  height:100px;
+  top:-100px;
+  background:linear-gradient(transparent,rgba(0,200,255,.07),transparent);
+  animation:scan 7s linear infinite;
+  pointer-events:none;
 }
 
 @keyframes scan{
- from{top:-5%}
- to{top:105%}
+  to{top:110%}
 }
 
 header{
- height:75px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:0 4%;
- border-bottom:1px solid var(--line);
- background:rgba(2,10,22,.85);
- position:relative;
- z-index:2;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 25px;
+  border-bottom:1px solid var(--line);
+  background:rgba(2,12,25,.8);
+  position:relative;
+  z-index:2;
 }
 
-.brand{
- font-size:25px;
- letter-spacing:6px;
- color:var(--cyan);
- text-shadow:0 0 15px var(--blue);
+.logo{
+  font-size:24px;
+  letter-spacing:5px;
+  color:var(--cyan);
+  text-shadow:0 0 15px var(--blue);
 }
 
-.brand small{
- display:block;
- font-size:8px;
- letter-spacing:3px;
- color:var(--gold);
- margin-top:5px;
+.subtitle{
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-top:5px;
 }
 
-.header-right{
- text-align:right;
- font-size:11px;
- letter-spacing:2px;
- color:var(--muted);
+.clock{
+  text-align:right;
+  font-size:19px;
+  color:var(--cyan);
 }
 
-#clock{
- color:var(--cyan);
- font-size:20px;
- margin-bottom:4px;
+.date{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
 main{
- max-width:1450px;
- margin:auto;
- padding:25px 3%;
+  max-width:1500px;
+  margin:auto;
+  padding:18px;
 }
 
-.topline{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin-bottom:20px;
+.top-status{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+  padding:12px;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--muted);
 }
 
-.section-title{
- font-size:12px;
- letter-spacing:3px;
- color:var(--cyan);
+.online{
+  color:#62f5bb;
 }
 
-.system-status{
- font-size:10px;
- color:#77ffbe;
- letter-spacing:2px;
-}
-
-.layout{
- display:grid;
- grid-template-columns:minmax(190px,1fr) minmax(300px,1.6fr) minmax(190px,1fr);
- gap:20px;
- align-items:stretch;
+.dashboard{
+  display:grid;
+  grid-template-columns:1fr 1.5fr 1fr;
+  gap:15px;
+  margin-top:18px;
 }
 
 .panel{
- border:1px solid var(--line);
- background:var(--panel);
- backdrop-filter:blur(12px);
- padding:18px;
- position:relative;
- clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,15px 100%,0 calc(100% - 15px));
- box-shadow:inset 0 0 25px rgba(0,155,255,.05);
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:17px;
+  position:relative;
+  box-shadow:inset 0 0 25px rgba(0,150,255,.045);
+  backdrop-filter:blur(12px);
 }
 
 .panel:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:35px;
- height:2px;
- background:var(--gold);
- box-shadow:0 0 10px var(--gold);
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:15px;
+  width:45px;
+  height:2px;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--blue);
 }
 
 .panel-title{
- font-size:10px;
- letter-spacing:2px;
- color:var(--cyan);
- border-bottom:1px solid var(--line);
- padding-bottom:12px;
- margin-bottom:16px;
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--cyan);
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:15px;
 }
 
-.info-row{
- display:flex;
- justify-content:space-between;
- gap:8px;
- font-size:11px;
- margin:15px 0;
- color:var(--muted);
+.data-row{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(0,200,255,.1);
 }
 
-.info-row strong{
- color:#d9f7ff;
- font-weight:normal;
- text-align:right;
+.data-row span:first-child{
+  color:var(--muted);
 }
 
-.metric{
- margin:20px 0;
+.value{
+  color:var(--cyan);
 }
 
-.metric-label{
- display:flex;
- justify-content:space-between;
- font-size:10px;
- color:var(--muted);
- margin-bottom:8px;
-}
-
-.bar{
- height:4px;
- background:#102a40;
- overflow:hidden;
-}
-
-.bar span{
- display:block;
- height:100%;
- background:linear-gradient(90deg,#0877c6,var(--cyan));
- box-shadow:0 0 10px var(--blue);
-}
-
-.activity{
- border-left:1px solid var(--blue);
- padding-left:12px;
- margin:15px 0;
- font-size:10px;
- color:var(--muted);
- line-height:1.7;
-}
-
-.activity strong{
- display:block;
- color:var(--cyan);
- font-weight:normal;
-}
-
-.center{
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- min-height:440px;
- position:relative;
- overflow:hidden;
-}
-
-.center:before{
- content:"";
- position:absolute;
- width:100%;
- height:100%;
- background:radial-gradient(ellipse,rgba(0,157,255,.12),transparent 65%);
- pointer-events:none;
-}
+.gold{color:var(--gold)}
 
 .core-area{
- width:290px;
- height:290px;
- display:flex;
- align-items:center;
- justify-content:center;
- position:relative;
+  min-height:420px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
 }
 
-.orbit{
- position:absolute;
- border-radius:50%;
- border:1px solid rgba(41,217,255,.6);
- box-shadow:0 0 12px rgba(41,217,255,.3);
+.core-area:before,
+.core-area:after{
+  content:"";
+  position:absolute;
+  width:330px;
+  height:330px;
+  border:1px solid rgba(0,200,255,.12);
+  border-radius:50%;
+  box-shadow:0 0 50px rgba(0,160,255,.08);
 }
 
-.orbit.one{
- width:270px;height:270px;
- border-left-color:transparent;
- border-right-color:var(--gold);
- animation:spin 12s linear infinite;
+.core-area:after{
+  width:390px;
+  height:390px;
+  border-style:dashed;
+  animation:rotate 35s linear infinite reverse;
 }
 
-.orbit.two{
- width:235px;height:235px;
- border-top:2px dashed var(--cyan);
- border-bottom:2px dashed transparent;
- animation:spinback 9s linear infinite;
+.hologram{
+  width:245px;
+  height:245px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
-.orbit.three{
- width:190px;height:190px;
- border-left:2px solid var(--gold);
- border-right:2px solid var(--blue);
- animation:spin 7s linear infinite;
+.ring{
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:2px solid transparent;
+  border-top-color:var(--cyan);
+  border-bottom-color:rgba(0,200,255,.35);
+  box-shadow:0 0 15px rgba(0,200,255,.25);
+  animation:rotate 8s linear infinite;
 }
 
-.orbit.four{
- width:150px;height:150px;
- border-style:dotted;
- animation:spinback 15s linear infinite;
+.ring.two{
+  inset:13px;
+  border:1px dashed var(--gold);
+  animation:rotate 13s linear infinite reverse;
 }
 
-.core{
- width:112px;
- height:112px;
- border-radius:50%;
- display:flex;
- justify-content:center;
- align-items:center;
- background:radial-gradient(circle,#fff 0%,#73edff 8%,#087bbd 35%,#041c3a 75%);
- box-shadow:0 0 25px var(--blue),0 0 60px #007acb,0 0 100px rgba(0,150,255,.4);
- animation:pulse 3s ease-in-out infinite;
- z-index:2;
+.ring.three{
+  inset:27px;
+  border-left:2px solid var(--blue);
+  border-right:2px solid var(--cyan);
+  animation:rotate 5s linear infinite;
 }
 
-.core span{
- font-size:21px;
- letter-spacing:3px;
- font-weight:bold;
- color:white;
- text-shadow:0 0 15px white;
+.ring.four{
+  inset:43px;
+  border:1px solid rgba(0,200,255,.45);
+  animation:rotate 18s linear infinite reverse;
 }
 
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes spinback{to{transform:rotate(-360deg)}}
+@keyframes rotate{
+  to{transform:rotate(360deg)}
+}
+
+.energy{
+  width:105px;
+  height:105px;
+  border-radius:50%;
+  background:
+  radial-gradient(circle at 35% 30%,white 0%,#91f6ff 8%,
+  #00c8ff 25%,#0874bd 48%,#031b39 72%,transparent 75%);
+  box-shadow:
+  0 0 20px #00c8ff,
+  0 0 55px rgba(0,200,255,.8),
+  0 0 100px rgba(0,130,255,.4);
+  animation:pulse 3s ease-in-out infinite;
+}
+
 @keyframes pulse{
- 0%,100%{transform:scale(.94);filter:brightness(.9)}
- 50%{transform:scale(1.08);filter:brightness(1.4)}
+  50%{transform:scale(1.12);filter:brightness(1.4)}
 }
 
-.core-label{
- margin-top:20px;
- font-size:11px;
- letter-spacing:5px;
- color:var(--cyan);
- text-shadow:0 0 12px var(--blue);
+.core-text{
+  position:absolute;
+  text-align:center;
+  font-size:17px;
+  font-weight:bold;
+  letter-spacing:4px;
+  text-shadow:0 0 12px var(--blue);
 }
 
-.core-sub{
- margin-top:8px;
- font-size:9px;
- letter-spacing:2px;
- color:var(--muted);
+.core-text small{
+  display:block;
+  font-size:8px;
+  letter-spacing:3px;
+  color:var(--gold);
+  margin-top:8px;
 }
 
-.center-controls{
- display:flex;
- gap:10px;
- margin-top:25px;
+.core-caption{
+  position:absolute;
+  bottom:15px;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:3px;
+  color:var(--muted);
+}
+
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:15px 0;
 }
 
 button{
- background:rgba(0,145,210,.12);
- border:1px solid var(--blue);
- color:var(--cyan);
- padding:12px 18px;
- cursor:pointer;
- font-size:10px;
- letter-spacing:2px;
- transition:.3s;
+  background:rgba(0,130,190,.12);
+  border:1px solid var(--line);
+  color:var(--cyan);
+  padding:11px 15px;
+  cursor:pointer;
+  letter-spacing:1px;
+  font-size:10px;
+  transition:.2s;
 }
 
-button:hover{
- background:rgba(0,170,255,.3);
- box-shadow:0 0 18px var(--blue);
+button:hover,button.active{
+  background:rgba(0,200,255,.2);
+  border-color:var(--cyan);
+  box-shadow:0 0 15px rgba(0,200,255,.3);
 }
 
-.gold{
- border-color:var(--gold);
- color:#f1d38a;
+.ai-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid rgba(0,200,255,.1);
+  font-size:12px;
 }
 
-.bottom-grid{
- display:grid;
- grid-template-columns:1.2fr 1fr;
- gap:20px;
- margin-top:22px;
+.ai-status{
+  font-size:9px;
+  color:var(--gold);
+}
+
+.indicator{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  margin-right:7px;
+}
+
+.section-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:15px;
+}
+
+.progress{
+  height:4px;
+  background:#102c43;
+  margin-top:8px;
+}
+
+.progress div{
+  height:100%;
+  background:var(--cyan);
+  box-shadow:0 0 10px var(--blue);
 }
 
 .console{
- min-height:140px;
+  margin-top:15px;
 }
 
-#messages{
- font-size:11px;
- color:var(--muted);
- line-height:1.9;
- max-height:90px;
- overflow:auto;
+.chat-output{
+  min-height:110px;
+  max-height:220px;
+  overflow-y:auto;
+  font-size:12px;
+  line-height:1.7;
+  color:#b5e8f5;
+  padding:8px;
+  background:rgba(0,0,0,.2);
 }
 
-#messages strong{color:var(--cyan)}
-
-.command{
- display:flex;
- gap:8px;
- margin-top:12px;
+.input-area{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
 }
 
-.command input{
- flex:1;
- min-width:0;
- background:rgba(0,0,0,.3);
- border:1px solid var(--line);
- padding:12px;
- color:white;
- outline:none;
- font-size:12px;
+input{
+  flex:1;
+  min-width:0;
+  background:rgba(0,15,30,.8);
+  border:1px solid var(--line);
+  padding:12px;
+  color:white;
+  outline:none;
 }
-
-.command input:focus{border-color:var(--cyan)}
 
 footer{
- text-align:center;
- padding:25px 10px;
- color:#47667c;
- font-size:9px;
- letter-spacing:3px;
+  text-align:center;
+  padding:25px;
+  color:#55768c;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
 @media(max-width:850px){
- .layout{
-  grid-template-columns:1fr 1fr;
- }
- .center{
-  grid-column:1/-1;
-  grid-row:1;
-  min-height:400px;
- }
- .layout .panel:first-child{grid-column:1}
- .layout .panel:last-child{grid-column:2}
+  .dashboard{
+    grid-template-columns:1fr;
+  }
+  .core-area{
+    min-height:400px;
+    grid-row:1;
+  }
+  .section-grid{
+    grid-template-columns:1fr;
+  }
 }
 
-@media(max-width:520px){
- header{padding:0 5%;height:65px}
- .brand{font-size:21px}
- .header-right{font-size:9px}
- #clock{font-size:17px}
- main{padding:20px 4%}
- .layout{gap:10px}
- .panel{padding:13px}
- .center{min-height:340px}
- .core-area{transform:scale(.88)}
- .bottom-grid{grid-template-columns:1fr}
- .section-title{font-size:10px}
- button{padding:12px 13px;font-size:9px}
+@media(max-width:400px){
+  header{padding:15px}
+  .logo{font-size:19px}
+  .clock{font-size:15px}
+  main{padding:10px}
+  .hologram{transform:scale(.85)}
 }
 </style>
 </head>
@@ -430,350 +418,399 @@ footer{
 <div class="scanline"></div>
 
 <header>
- <div class="brand">
-  J.A.V.A.
-  <small>JUST A VIRTUAL ASSISTANT</small>
- </div>
-
- <div class="header-right">
-  <div id="clock">00:00:00</div>
-  <div id="date">SYSTEM INITIALIZING</div>
- </div>
+  <div>
+    <div class="logo">J.A.V.A.</div>
+    <div class="subtitle">JUST A VIRTUAL ASSISTANT</div>
+  </div>
+  <div class="clock">
+    <div id="clock">00:00:00</div>
+    <div class="date" id="date">INITIALIZING</div>
+  </div>
 </header>
 
 <main>
 
- <div class="topline">
-  <div class="section-title">ADVANCED INTERFACE // 03</div>
-  <div class="system-status" id="systemStatus">● SYSTEM ONLINE</div>
- </div>
+<div class="top-status">
+  <span class="online">● SYSTEM INTERFACE ACTIVE</span>
+  <span>VERSION 0.4</span>
+  <span>UNIVERSAL INTELLIGENCE</span>
+</div>
 
- <section class="layout">
+<div class="dashboard">
 
-  <aside class="panel">
-   <div class="panel-title">SYSTEM INFORMATION</div>
+<!-- LEFT PANEL -->
 
-   <div class="info-row">
-    <span>CORE</span><strong>JAVA AI</strong>
-   </div>
-   <div class="info-row">
-    <span>INTERFACE</span><strong>HOLOGRAPHIC</strong>
-   </div>
-   <div class="info-row">
-    <span>MODE</span><strong id="mode">STANDBY</strong>
-   </div>
-   <div class="info-row">
-    <span>LANGUAGE</span><strong>INDONESIAN</strong>
-   </div>
+<section class="panel">
+  <div class="panel-title">SYSTEM MONITOR</div>
 
-   <div class="metric">
-    <div class="metric-label">
-     <span>VISUAL ENGINE</span><span>ACTIVE</span>
+  <div class="data-row">
+    <span>System</span><span class="value">JAVA 0.4</span>
+  </div>
+  <div class="data-row">
+    <span>Interface</span><span class="value">ACTIVE</span>
+  </div>
+  <div class="data-row">
+    <span>AI Engine</span><span class="gold">NOT CONNECTED</span>
+  </div>
+  <div class="data-row">
+    <span>Voice Engine</span><span class="value">BROWSER</span>
+  </div>
+  <div class="data-row">
+    <span>Security</span><span class="value">LOCAL DEMO</span>
+  </div>
+
+  <br>
+
+  <div class="panel-title">AI NETWORK</div>
+
+  <div class="ai-item">
+    <span>OpenAI</span><span class="ai-status">NOT CONNECTED</span>
+  </div>
+  <div class="ai-item">
+    <span>Gemini</span><span class="ai-status">NOT CONNECTED</span>
+  </div>
+  <div class="ai-item">
+    <span>DeepSeek</span><span class="ai-status">NOT CONNECTED</span>
+  </div>
+  <div class="ai-item">
+    <span>Grok</span><span class="ai-status">NOT CONNECTED</span>
+  </div>
+  <div class="ai-item">
+    <span>Claude</span><span class="ai-status">NOT CONNECTED</span>
+  </div>
+</section>
+
+<!-- CENTER HOLOGRAM -->
+
+<section class="panel core-area">
+
+  <div class="hologram">
+    <div class="ring"></div>
+    <div class="ring two"></div>
+    <div class="ring three"></div>
+    <div class="ring four"></div>
+    <div class="energy"></div>
+
+    <div class="core-text">
+      JAVA
+      <small id="coreStatus">STANDBY</small>
     </div>
-    <div class="bar"><span style="width:95%"></span></div>
-   </div>
+  </div>
 
-   <div class="metric">
-    <div class="metric-label">
-     <span>INTERFACE</span><span>100%</span>
-    </div>
-    <div class="bar"><span style="width:100%"></span></div>
-   </div>
+  <div class="core-caption">
+    CENTRAL INTELLIGENCE CORE
+  </div>
 
-   <div class="panel-title" style="margin-top:30px">
-    SYSTEM LOG
-   </div>
+</section>
 
-   <div class="activity">
-    <strong>CORE INITIALIZED</strong>
-    Visual interface activated.
-   </div>
+<!-- RIGHT PANEL -->
 
-   <div class="activity">
-    <strong>SECURITY STATUS</strong>
-    Local interface running.
-   </div>
+<section class="panel">
+  <div class="panel-title">AI CONTROL CENTER</div>
 
-   <div class="activity">
-    <strong>AI CONNECTION</strong>
-    Waiting for AI integration.
-   </div>
-  </aside>
+  <div class="data-row">
+    <span>Operating Mode</span>
+    <span class="value" id="modeText">AUTO</span>
+  </div>
 
-  <section class="panel center">
+  <div class="controls">
+    <button class="active" onclick="setMode('AUTO',this)">AUTO</button>
+    <button onclick="setMode('HYBRID',this)">HYBRID</button>
+    <button onclick="setMode('MANUAL',this)">MANUAL</button>
+  </div>
 
-   <div class="core-area">
-    <div class="orbit one"></div>
-    <div class="orbit two"></div>
-    <div class="orbit three"></div>
-    <div class="orbit four"></div>
+  <div class="panel-title">CLOUD NETWORK</div>
 
-    <div class="core">
-     <span>JAVA</span>
-    </div>
-   </div>
+  <div class="ai-item">
+    <span>Google Cloud</span><span class="ai-status">OFFLINE</span>
+  </div>
+  <div class="ai-item">
+    <span>Microsoft Azure</span><span class="ai-status">OFFLINE</span>
+  </div>
+  <div class="ai-item">
+    <span>Cloudflare</span><span class="ai-status">OFFLINE</span>
+  </div>
+  <div class="ai-item">
+    <span>Supabase</span><span class="ai-status">OFFLINE</span>
+  </div>
 
-   <div class="core-label">J.A.V.A. CORE</div>
-   <div class="core-sub" id="coreStatus">AWAITING COMMAND</div>
+  <br>
 
-   <div class="center-controls">
-    <button onclick="startInteraction()">INITIALIZE</button>
-    <button class="gold" onclick="testVoice()">VOICE TEST</button>
-   </div>
+  <div class="panel-title">SECURITY CENTER</div>
 
-  </section>
+  <div class="data-row">
+    <span>API Protection</span><span class="value">PENDING</span>
+  </div>
+  <div class="data-row">
+    <span>Memory Access</span><span class="value">DISABLED</span>
+  </div>
+  <div class="data-row">
+    <span>Autonomous Agent</span><span class="gold">NOT ACTIVE</span>
+  </div>
+</section>
 
-  <aside class="panel">
-   <div class="panel-title">PERSONAL ASSISTANT</div>
+</div>
 
-   <div class="info-row">
-    <span>FINANCE</span><strong>NOT CONNECTED</strong>
-   </div>
+<!-- LOWER PANELS -->
 
-   <div class="info-row">
-    <span>SCHEDULE</span><strong>NOT SET</strong>
-   </div>
+<div class="section-grid">
 
-   <div class="info-row">
-    <span>REMINDERS</span><strong>0 ACTIVE</strong>
-   </div>
+<section class="panel">
+  <div class="panel-title">SYSTEM ACTIVITY</div>
 
-   <div class="info-row">
-    <span>MEMORY</span><strong>NOT CONNECTED</strong>
-   </div>
+  <div class="data-row">
+    <span>Visual Interface</span><span class="value">ACTIVE</span>
+  </div>
 
-   <div class="panel-title" style="margin-top:30px">
-    QUICK ACCESS
-   </div>
+  <div class="data-row">
+    <span>AI Router</span><span class="gold">PENDING</span>
+  </div>
 
-   <div class="activity">
-    <strong>01 // FINANCE</strong>
-    Financial management.
-   </div>
+  <div class="data-row">
+    <span>Cloud Integration</span><span class="gold">PENDING</span>
+  </div>
 
-   <div class="activity">
-    <strong>02 // SCHEDULE</strong>
-    Personal activity planner.
-   </div>
+  <div class="data-row">
+    <span>Voice Recognition</span><span class="gold" id="voiceStatus">READY</span>
+  </div>
+</section>
 
-   <div class="activity">
-    <strong>03 // ASSISTANT</strong>
-    AI interaction system.
-   </div>
+<section class="panel">
+  <div class="panel-title">SYSTEM INITIALIZATION</div>
 
-   <div class="activity">
-    <strong>04 // SETTINGS</strong>
-    System configuration.
-   </div>
-  </aside>
+  <div class="data-row">
+    <span>Visual Core</span><span class="value">100%</span>
+  </div>
+  <div class="progress"><div style="width:100%"></div></div>
 
- </section>
+  <div class="data-row">
+    <span>AI Core</span><span class="gold">0%</span>
+  </div>
+  <div class="progress"><div style="width:0%"></div></div>
 
- <section class="bottom-grid">
+  <div class="data-row">
+    <span>Universal Network</span><span class="gold">0%</span>
+  </div>
+  <div class="progress"><div style="width:0%"></div></div>
+</section>
 
-  <div class="panel console">
-   <div class="panel-title">JAVA INTERACTION CONSOLE</div>
+</div>
 
-   <div id="messages">
-    <strong>JAVA:</strong> Selamat datang, Tuan. Sistem antarmuka siap.
-   </div>
+<!-- COMMUNICATION CONSOLE -->
 
-   <div class="command">
-    <input id="commandInput"
-     placeholder="Ketik perintah untuk JAVA..."
-     onkeydown="if(event.key==='Enter')sendCommand()">
+<section class="panel console">
+  <div class="panel-title">JAVA COMMUNICATION CONSOLE</div>
+
+  <div class="chat-output" id="output">
+    <div><span class="online">JAVA SYSTEM:</span> Interface initialized.</div>
+    <div>Selamat datang, Tuan.</div>
+    <div>JAVA 0.4 siap menerima perintah dasar.</div>
+  </div>
+
+  <div class="input-area">
+    <input id="command" placeholder="Ketik perintah untuk JAVA..."
+    onkeydown="if(event.key==='Enter')sendCommand()">
 
     <button onclick="sendCommand()">SEND</button>
-    <button class="gold" onclick="listen()">MIC</button>
-   </div>
+    <button onclick="startVoice()">MIC</button>
   </div>
 
-  <div class="panel console">
-   <div class="panel-title">SYSTEM ACTIVITY</div>
-
-   <div class="info-row">
-    <span>VISUAL CORE</span><strong>OPERATIONAL</strong>
-   </div>
-   <div class="info-row">
-    <span>VOICE ENGINE</span><strong id="voiceStatus">STANDBY</strong>
-   </div>
-   <div class="info-row">
-    <span>AI ENGINE</span><strong>NOT CONNECTED</strong>
-   </div>
-   <div class="info-row">
-    <span>VERSION</span><strong>JAVA 0.3</strong>
-   </div>
+  <div class="controls">
+    <button onclick="initialize()">INITIALIZE SYSTEM</button>
+    <button onclick="testVoice()">VOICE TEST</button>
   </div>
-
- </section>
+</section>
 
 </main>
 
 <footer>
- J.A.V.A. // PERSONAL INTELLIGENCE SYSTEM // VERSION 0.3
+J.A.V.A. UNIVERSAL INTELLIGENCE SYSTEM
+<br><br>
+JUST A VIRTUAL ASSISTANT © 2026
 </footer>
 
 <script>
-const $ = id => document.getElementById(id);
+
+const output=document.getElementById("output");
 
 function updateClock(){
- const now = new Date();
+  const now=new Date();
 
- $("clock").textContent =
- now.toLocaleTimeString("id-ID",{hour12:false});
+  document.getElementById("clock").textContent=
+  now.toLocaleTimeString("id-ID");
 
- $("date").textContent =
- now.toLocaleDateString("id-ID",{
-  weekday:"long",
-  day:"numeric",
-  month:"long",
-  year:"numeric"
- }).toUpperCase();
+  document.getElementById("date").textContent=
+  now.toLocaleDateString("id-ID",{
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  }).toUpperCase();
 }
 
 setInterval(updateClock,1000);
 updateClock();
 
-function status(mode){
- $("mode").textContent=mode;
- $("coreStatus").textContent=mode;
- $("systemStatus").textContent="● SYSTEM "+mode;
-}
-
-function addMessage(sender,message){
- const box=$("messages");
- box.innerHTML+="<br><strong>"+sender+":</strong> "+
- message.replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
- box.scrollTop=box.scrollHeight;
+function log(message){
+  const div=document.createElement("div");
+  div.textContent=message;
+  output.appendChild(div);
+  output.scrollTop=output.scrollHeight;
 }
 
 function speak(message){
- if(!("speechSynthesis" in window)){
-  addMessage("JAVA","Browser tidak mendukung suara.");
-  return;
- }
+  if(!("speechSynthesis" in window)){
+    log("JAVA: Fitur suara tidak didukung browser ini.");
+    return;
+  }
 
- speechSynthesis.cancel();
+  speechSynthesis.cancel();
 
- const utterance=new SpeechSynthesisUtterance(message);
- utterance.lang="id-ID";
- utterance.rate=.9;
- utterance.pitch=.85;
+  const speech=new SpeechSynthesisUtterance(message);
+  speech.lang="id-ID";
+  speech.rate=0.92;
+  speech.pitch=0.85;
 
- utterance.onstart=()=>{
-  status("SPEAKING");
-  $("voiceStatus").textContent="SPEAKING";
- };
+  const voices=speechSynthesis.getVoices();
+  const voice=voices.find(v=>v.lang.toLowerCase().startsWith("id"));
 
- utterance.onend=()=>{
-  status("STANDBY");
-  $("voiceStatus").textContent="STANDBY";
- };
+  if(voice) speech.voice=voice;
 
- speechSynthesis.speak(utterance);
+  speechSynthesis.speak(speech);
 }
 
-function testVoice(){
- const message="Selamat datang, Tuan. Saya JAVA. Sistem suara berhasil diaktifkan.";
- addMessage("JAVA",message);
- speak(message);
-}
-
-function startInteraction(){
- status("INITIALIZING");
-
- setTimeout(()=>{
-  status("STANDBY");
-  const message="Sistem JAVA berhasil diinisialisasi, Tuan. Saya siap menerima perintah.";
-  addMessage("JAVA",message);
+function response(message){
+  log("JAVA: "+message);
   speak(message);
- },1200);
 }
 
 function sendCommand(){
- const input=$("commandInput");
- const command=input.value.trim();
 
- if(!command)return;
+  const input=document.getElementById("command");
+  const text=input.value.trim();
 
- addMessage("TUAN",command);
- input.value="";
+  if(!text)return;
 
- const lower=command.toLowerCase();
- let response="Perintah diterima, Tuan. Fitur kecerdasan buatan belum terhubung. Sistem saat ini masih dalam tahap pengembangan.";
+  log("TUAN: "+text);
 
- if(lower.includes("halo")||lower.includes("hai")){
-  response="Halo, Tuan. Saya JAVA. Ada yang bisa saya bantu?";
- }
- else if(lower.includes("nama")){
-  response="Nama saya JAVA, Just A Virtual Assistant.";
- }
- else if(lower.includes("jam")){
-  response="Sekarang pukul "+$("clock").textContent+", Tuan.";
- }
- else if(lower.includes("tanggal")){
-  response="Hari ini "+$("date").textContent+", Tuan.";
- }
- else if(lower.includes("status")){
-  response="Sistem visual aktif. Antarmuka JAVA versi 0.3 berjalan normal.";
- }
- else if(lower.includes("terima kasih")){
-  response="Sama-sama, Tuan. Senang bisa membantu.";
- }
+  input.value="";
 
- status("THINKING");
+  const command=text.toLowerCase();
 
- setTimeout(()=>{
-  addMessage("JAVA",response);
-  speak(response);
- },700);
+  document.getElementById("coreStatus").textContent="THINKING";
+
+  setTimeout(()=>{
+
+    if(command.includes("halo")||command.includes("hai")){
+      response("Selamat datang, Tuan. JAVA siap membantu.");
+    }
+
+    else if(command.includes("nama")){
+      response("Nama saya JAVA. Just A Virtual Assistant.");
+    }
+
+    else if(command.includes("waktu")||command.includes("jam")){
+      response("Sekarang pukul "+new Date().toLocaleTimeString("id-ID"));
+    }
+
+    else if(command.includes("tanggal")||command.includes("hari")){
+      response("Hari ini "+new Date().toLocaleDateString("id-ID"));
+    }
+
+    else if(command.includes("status")){
+      response("Antarmuka JAVA aktif. Namun AI Core belum terhubung.");
+    }
+
+    else if(command.includes("terima kasih")){
+      response("Sama-sama, Tuan. Senang dapat membantu.");
+    }
+
+    else{
+      response("Perintah diterima, Tuan. AI Intelligence Core belum terhubung. Fitur pemahaman lanjutan akan dibangun pada tahap berikutnya.");
+    }
+
+    document.getElementById("coreStatus").textContent="STANDBY";
+
+  },700);
 }
 
-function listen(){
- const Recognition=
- window.SpeechRecognition||window.webkitSpeechRecognition;
+function setMode(mode,button){
 
- if(!Recognition){
-  addMessage("JAVA","Fitur pengenalan suara tidak tersedia di browser ini. Silakan gunakan Chrome.");
-  return;
- }
+  document.getElementById("modeText").textContent=mode;
 
- const recognition=new Recognition();
- recognition.lang="id-ID";
- recognition.interimResults=false;
+  document.querySelectorAll(".controls button").forEach(b=>{
+    if(["AUTO","HYBRID","MANUAL"].includes(b.textContent)){
+      b.classList.remove("active");
+    }
+  });
 
- status("LISTENING");
- $("voiceStatus").textContent="LISTENING";
+  button.classList.add("active");
 
- recognition.onresult=e=>{
-  $("commandInput").value=e.results[0][0].transcript;
-  status("STANDBY");
-  sendCommand();
- };
+  log("SYSTEM: Mode dipilih: "+mode);
 
- recognition.onerror=()=>{
-  status("STANDBY");
-  $("voiceStatus").textContent="STANDBY";
-  addMessage("JAVA","Mikrofon tidak dapat digunakan. Periksa izin mikrofon browser.");
- };
+  response("Mode "+mode+" dipilih, Tuan. AI Router belum terhubung.");
+}
 
- recognition.onend=()=>{
-  if($("mode").textContent==="LISTENING"){
-   status("STANDBY");
-   $("voiceStatus").textContent="STANDBY";
+function initialize(){
+
+  document.getElementById("coreStatus").textContent="INITIALIZING";
+
+  log("SYSTEM: Initialization requested.");
+
+  setTimeout(()=>{
+    document.getElementById("coreStatus").textContent="STANDBY";
+    response("Sistem antarmuka JAVA berhasil diinisialisasi.");
+  },1200);
+}
+
+function testVoice(){
+  response("Selamat datang, Tuan. Saya JAVA. Sistem suara antarmuka aktif.");
+}
+
+function startVoice(){
+
+  const SpeechRecognition=
+  window.SpeechRecognition||window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    response("Maaf Tuan, browser ini belum mendukung pengenalan suara.");
+    return;
   }
- };
 
- try{
+  const recognition=new SpeechRecognition();
+
+  recognition.lang="id-ID";
+  recognition.interimResults=false;
+
+  document.getElementById("coreStatus").textContent="LISTENING";
+  document.getElementById("voiceStatus").textContent="LISTENING";
+
+  log("JAVA: Mendengarkan perintah Tuan.");
+
+  recognition.onresult=function(event){
+    document.getElementById("command").value=
+    event.results[0][0].transcript;
+
+    document.getElementById("coreStatus").textContent="STANDBY";
+    document.getElementById("voiceStatus").textContent="READY";
+
+    sendCommand();
+  };
+
+  recognition.onerror=function(){
+    document.getElementById("coreStatus").textContent="STANDBY";
+    document.getElementById("voiceStatus").textContent="READY";
+    log("JAVA: Pengenalan suara mengalami kendala.");
+  };
+
+  recognition.onend=function(){
+    document.getElementById("coreStatus").textContent="STANDBY";
+    document.getElementById("voiceStatus").textContent="READY";
+  };
+
   recognition.start();
- }catch(error){
-  status("STANDBY");
-  addMessage("JAVA","Tidak dapat memulai mikrofon. Coba kembali.");
- }
 }
+
 </script>
 
 </body>
